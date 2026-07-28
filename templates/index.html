@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+    <meta name="description" content="Prompt工厂 - 免费AI提示词生成器，一键生成请假条、周报、论文降重Prompt，复制到DeepSeek直接用">
+    <meta name="keywords" content="Prompt生成器,AI提示词,请假条生成,周报生成器,论文降重,DeepSeek提示词">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prompt 工厂 - AI提示词生成器</title>
@@ -82,6 +84,30 @@
             margin-top: -35px;
         }
         
+        /* 新增：联系作者区域 */
+        .contact-box {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 15px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .contact-box p {
+            font-size: 14px;
+            color: #666;
+            margin: 0 0 10px 0;
+        }
+        .contact-box a {
+            color: #576b95;
+            font-size: 14px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .contact-box a:active {
+            opacity: 0.7;
+        }
+        
         .footer {
             text-align: center;
             padding: 30px 0;
@@ -90,9 +116,6 @@
         }
     </style>
 </head>
-<meta name="description" content="Prompt工厂 - 免费AI提示词生成器，一键生成请假条、周报、论文降重Prompt，复制到DeepSeek直接用">
-<meta name="keywords" content="Prompt生成器,AI提示词,请假条生成,周报生成器,论文降重,DeepSeek提示词">
-<title>Prompt工厂 - 免费AI提示词生成工具</title>
 <body>
     <div class="header">
         <h1>🤖 Prompt 工厂</h1>
@@ -100,7 +123,6 @@
     </div>
     
     <div class="card-list">
-        <!-- 场景1：请假条 -->
         <a href="/leave" class="card">
             <div class="card-top">
                 <span class="card-icon">📝</span>
@@ -110,7 +132,6 @@
             <span class="card-arrow">›</span>
         </a>
         
-        <!-- 场景2：周报 -->
         <a href="/weekly" class="card">
             <div class="card-top">
                 <span class="card-icon">📊</span>
@@ -120,7 +141,6 @@
             <span class="card-arrow">›</span>
         </a>
         
-                <!-- 场景3：论文降重 -->
         <a href="/rewrite" class="card">
             <div class="card-top">
                 <span class="card-icon">🎓</span>
@@ -129,6 +149,12 @@
             <div class="card-desc">粘贴原文段落，生成学术化降重 Prompt，查重率直降</div>
             <span class="card-arrow">›</span>
         </a>
+    </div>
+    
+    <!-- 新增：联系作者 -->
+    <div class="contact-box">
+        <p>💌 需要新模板？或有不满和建议？</p>
+        <a href="mailto:your-email@example.com">📧 邮件联系作者</a>
     </div>
     
     <div class="footer">
