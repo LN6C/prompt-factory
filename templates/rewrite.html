@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>论文降重Prompt生成器</title>
+    <style>
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            padding: 20px; 
+            max-width: 600px; 
+            margin: 0 auto; 
+            background: #f5f5f5; 
+        }
+        .box { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 12px; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
+        }
+        h1 { font-size: 20px; margin-bottom: 20px; }
+        label { 
+            display: block; 
+            margin: 15px 0 5px; 
+            font-weight: bold; 
+            color: #333; 
+        }
+        input, select, textarea { 
+            width: 100%; 
+            padding: 12px; 
+            font-size: 16px; 
+            border: 1px solid #ddd; 
+            border-radius: 8px; 
+            box-sizing: border-box; 
+        }
+        textarea { min-height: 100px; resize: vertical; }
+        button { 
+            width: 100%; 
+            padding: 14px; 
+            margin-top: 20px; 
+            background: #07c160; 
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            font-size: 16px; 
+            cursor: pointer; 
+        }
+        button:active { background: #06ad56; }
+        .result { 
+            margin-top: 20px; 
+            padding: 15px; 
+            background: #f0f9ff; 
+            border-radius: 8px; 
+            border-left: 4px solid #07c160; 
+        }
+        .result h2 { font-size: 16px; margin-bottom: 10px; }
+        .result-box { 
+            width: 100%; 
+            min-height: 200px; 
+            padding: 12px; 
+            font-size: 15px; 
+            border: 1px solid #ddd; 
+            border-radius: 8px; 
+            box-sizing: border-box; 
+            resize: vertical; 
+        }
+        .copy-btn { margin-top: 10px; background: #576b95; }
+        .tip { font-size: 13px; color: #888; margin-top: 10px; line-height: 1.5; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>🎓 论文降重 Prompt 生成器</h1>
+        
+        <form action="/generate_rewrite" method="POST">
+            <label>原文段落（复制粘贴你要降重的那段）</label>
+            <textarea name="original" placeholder="比如：随着互联网技术的快速发展，大数据时代已经来临..." required>{{ original or '' }}</textarea>
+            
+            <label>学科领域</label>
+            <input type="text" name="subject" placeholder="比如：计算机科学、新闻传播学、会计学" value="{{ subject or '' }}" required>
+            
+            <label>降重程度</label>
+            <select name="degree">
+                <option value="轻度" {% if degree == '轻度' %}selected{% endif %}>轻度（保留原结构，微调用词）</option>
+                <option value="中度" {% if degree == '中度' %}selected{% endif %}>中度（调整句式，替换同义词）</option>
+                <option value="重度" {% if degree == '重度' %}selected{% endif %}>重度（彻底重写，只保留原意）</option>
+            </select>
+            
+            <button type="submit">生成 Prompt</button>
+        </form>
+
+        {% if prompt %}
+        <div class="result">
+            <h2>✅ 已生成，复制到 DeepSeek / Kimi / ChatGPT</h2>
+            <textarea class="result-box" id="promptText">{{ prompt }}</textarea>
+            <button type="button" class="copy-btn" onclick="copyText()">📋 一键复制</button>
+            <p class="tip">复制后，打开任意AI工具，粘贴发送，即可得到降重后的段落。<br><strong>提醒：</strong>生成后务必自己读一遍，确保学术术语准确。</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        function copyText() {
+            var copyText = document.getElementById("promptText");
+            copyText.select();
+            copyText.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(copyText.value).then(function() {
+                alert("已复制！去粘贴到AI工具里吧");
+            });
+        }
+    </script>
+</body>
+</html>
